@@ -6,11 +6,11 @@
 	<main class="mx-auto max-w-6xl px-5 py-10 sm:px-8">
 		<header class="mb-8 flex flex-col gap-5 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
 			<div>
-				<a href="{{ route('posts.index') }}" class="mb-4 inline-block text-sm font-medium text-slate-500 hover:text-slate-900">&larr; Kembali ke posts</a>
+				<a href="{{ route('post.posts.index') }}" class="mb-4 inline-block text-sm font-medium text-slate-500 hover:text-slate-900">&larr; Kembali ke posts</a>
 				<h1 class="text-3xl font-semibold tracking-tight text-slate-950">Trash</h1>
 				<p class="mt-2 text-sm text-slate-500">Kelola post yang sudah dipindahkan ke trash.</p>
 			</div>
-			<a href="{{ route('posts.index') }}" class="inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">
+			<a href="{{ route('post.posts.index') }}" class="inline-flex items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">
 				Lihat post aktif
 			</a>
 		</header>
@@ -45,12 +45,12 @@
 									<td class="min-w-48 px-5 py-4 font-medium text-slate-900">{{ $post->title }}</td>
 									<td class="whitespace-nowrap px-5 py-4 text-slate-500">{{ $post->deleted_at?->format('d M Y, H:i') }}</td>
 									<td class="whitespace-nowrap px-5 py-4 text-right">
-										<form action="{{ route('posts.restore', $post->id) }}" method="POST" class="inline-block">
+										<form action="{{ route('post.posts.restore', $post->id) }}" method="POST" class="inline-block">
 											@csrf
 											@method('PATCH')
 											<button type="submit" class="inline-flex items-center justify-center rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700 transition hover:border-emerald-300 hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 cursor-pointer">Restore</button>
 										</form>
-										<form action="{{ route('posts.forceDelete', $post->id) }}" method="POST" class="ml-2 inline-block" onsubmit="return confirm('Yakin ingin menghapus post ini secara permanen?');">
+										<form action="{{ route('post.posts.forceDelete', $post->id) }}" method="POST" class="ml-2 inline-block" onsubmit="return confirm('Yakin ingin menghapus post ini secara permanen?');">
 											@csrf
 											@method('DELETE')
 											<button type="submit" class="inline-flex items-center justify-center rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-700 transition hover:border-red-300 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 cursor-pointer">Hapus permanen</button>

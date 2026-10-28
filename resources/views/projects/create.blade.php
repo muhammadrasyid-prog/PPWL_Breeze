@@ -6,7 +6,7 @@
 	<section class="mx-auto max-w-2xl px-6 py-16 lg:px-8">
 		<h1 class="text-3xl font-bold text-slate-950">Tambah Proyek Baru</h1>
 
-		<form action="{{ route('projects.store') }}" method="POST" enctype="multipart/form-data" class="mt-8 space-y-5">
+		<form action="{{ route('post.projects.store') }}" method="POST" enctype="multipart/form-data" class="mt-8 space-y-5">
 			@csrf
 
 			@if ($errors->any())

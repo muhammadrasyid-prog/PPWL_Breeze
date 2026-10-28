@@ -10,7 +10,7 @@
                 <p class="mt-3 text-lg text-slate-600">Beberapa proyek yang sedang saya kerjakan.</p>
             </div>
 
-			<a href="{{ route('projects.create') }}"
+			<a href="{{ route('post.projects.create') }}"
 			   class="rounded-md bg-blue-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">
 				+ Tambah Proyek
 			</a>
@@ -19,7 +19,7 @@
 		<div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
 			@forelse ($projects as $project)
 				<article class="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-					<a href="{{ route('projects.show', $project->id) }}" class="block">
+					<a href="{{ route('post.projects.show', $project->id) }}" class="block">
 						<div class="overflow-hidden">
 							<img src="{{ str_starts_with($project->image, 'http') ? $project->image : asset('storage/' . $project->image) }}" alt="{{ $project->title }}"
 								 class="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-105"

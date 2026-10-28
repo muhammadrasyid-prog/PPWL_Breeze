@@ -5,8 +5,32 @@
 			<a href="{{ route('home') }}" class="transition hover:text-white">Home</a>
 			<a href="{{ route('about') }}" class="transition hover:text-white">About</a>
 			<a href="{{ route('education') }}" class="transition hover:text-white">Education</a>
-			<a href="{{ route('projects.index') }}" class="transition hover:text-white">Projects</a>
-			<a href="{{ route('posts.index') }}" class="transition hover:text-white">Posts</a>
+			<a href="{{ route('post.projects.index') }}" class="transition hover:text-white">Projects</a>
+			<a href="{{ route('post.posts.index') }}" class="transition hover:text-white">Posts</a>
+			@auth
+				<div class="group relative">
+					<button type="button" class="text-blue-200 transition hover:text-white">
+						{{ Auth::user()->name }}
+					</button>
+
+					<div class="invisible absolute right-0 top-full z-10 w-40 pt-2 opacity-0 transition group-hover:visible group-hover:opacity-100">
+						<div class="rounded-md bg-white py-2 text-sm text-slate-700 shadow-lg ring-1 ring-black/5">
+							<a href="{{ route('profile.saya') }}" class="block px-4 py-2 hover:bg-slate-100">
+								Profile Saya
+							</a>
+
+							<form method="POST" action="{{ route('logout') }}">
+								@csrf
+								<button type="submit" class="block w-full px-4 py-2 text-left hover:bg-slate-100">
+									Logout
+								</button>
+							</form>
+						</div>
+					</div>
+				</div>
+			@else
+				<a href="{{ route('login') }}" class="transition hover:text-white">Login</a>
+			@endauth
 		</div>
 	</div>
 </nav>

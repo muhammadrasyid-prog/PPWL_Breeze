@@ -11,13 +11,13 @@
 				<p class="mt-2 text-sm text-slate-500">Kelola tulisan yang tersimpan di aplikasi.</p>
 			</div>
 			<div class="flex flex-wrap gap-3">
-				<a href="{{ route('posts.trash') }}" class="inline-flex items-center justify-center gap-2 rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700 transition hover:border-red-300 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2">
+				<a href="{{ route('post.posts.trash') }}" class="inline-flex items-center justify-center gap-2 rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700 transition hover:border-red-300 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2">
 					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
 						<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M9 10.5v6m6-6v6M5.25 6.75l.75 12a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5l.75-12M9.75 6.75V4.5A1.5 1.5 0 0 1 11.25 3h1.5a1.5 1.5 0 0 1 1.5 1.5v2.25" />
 					</svg>
 					<span>Trash</span>
 				</a>
-				<a href="{{ route('posts.create') }}" class="inline-flex items-center justify-center gap-2 rounded-md bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">
+				<a href="{{ route('post.posts.create') }}" class="inline-flex items-center justify-center gap-2 rounded-md bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2">
 					<span class="text-lg leading-none">+</span>
 					Tambah post
 				</a>
@@ -37,7 +37,7 @@
 			</div>
 
 			<div class="border-b border-slate-200 bg-slate-50/60">
-				<form method="GET" action="{{ route('posts.index') }}" id="posts-filter" class="flex flex-wrap items-end gap-4 px-6 py-4">
+				<form method="GET" action="{{ route('post.posts.index') }}" id="posts-filter" class="flex flex-wrap items-end gap-4 px-6 py-4">
 					<div class="min-w-[220px] flex-1">
 						<label for="search" class="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">
 							Cari judul
@@ -61,7 +61,7 @@
 							Terapkan
 						</button>
 						@if ($status || $search || $perPage !== 10)
-							<a href="{{ route('posts.index') }}" class="text-sm text-slate-500 transition hover:text-slate-900">
+							<a href="{{ route('post.posts.index') }}" class="text-sm text-slate-500 transition hover:text-slate-900">
 								Reset
 							</a>
 						@endif
@@ -95,9 +95,9 @@
 										</span>
 									</td>
 									<td class="whitespace-nowrap px-6 py-4 text-center">
-										<a href="{{ route('posts.show', $post) }}" class="font-medium text-slate-700 hover:text-slate-950">Lihat</a>
+										<a href="{{ route('post.posts.show', $post) }}" class="font-medium text-slate-700 hover:text-slate-950">Lihat</a>
 										<span class="mx-2 text-slate-300">|</span>
-										<a href="{{ route('posts.edit', $post) }}" class="font-medium text-slate-700 hover:text-slate-950">Edit</a>
+										<a href="{{ route('post.posts.edit', $post) }}" class="font-medium text-slate-700 hover:text-slate-950">Edit</a>
 									</td>
 								</tr>
 							@endforeach
@@ -109,7 +109,7 @@
 					<div class="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-xl text-slate-500">+</div>
 					<h3 class="mt-4 text-sm font-semibold text-slate-900">Belum ada post</h3>
 					<p class="mt-1 text-sm text-slate-500">Mulai dengan menambahkan post pertama.</p>
-					<a href="{{ route('posts.create') }}" class="mt-5 inline-block text-sm font-medium text-slate-900 underline underline-offset-4 hover:text-slate-600">Tambah post</a>
+					<a href="{{ route('post.posts.create') }}" class="mt-5 inline-block text-sm font-medium text-slate-900 underline underline-offset-4 hover:text-slate-600">Tambah post</a>
 				</div>
 			@endif
 
