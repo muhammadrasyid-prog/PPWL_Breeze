@@ -13,6 +13,12 @@
                 {{ Auth::user()->name }}
             </h1>
 
+            @if (Auth::user()->profile_photo)
+                <img src="{{ asset('storage/' . Auth::user()->profile_photo) }}"
+                    alt="Foto profil {{ Auth::user()->name }}"
+                    class="mt-6 h-28 w-28 rounded-full object-cover">
+            @endif
+
             <div class="mt-6 space-y-3 text-slate-600">
                 <p>
                     <span class="font-semibold text-slate-900">Nama:</span>

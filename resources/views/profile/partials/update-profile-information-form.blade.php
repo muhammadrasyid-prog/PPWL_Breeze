@@ -13,7 +13,7 @@
         @csrf
     </form>
 
-    <form method="post" action="{{ route('profile.update') }}" class="mt-6 space-y-6">
+    <form method="post" action="{{ route('profile.update') }}" enctype="multipart/form-data" class="mt-6 space-y-6">
         @csrf
         @method('patch')
 
@@ -45,6 +45,18 @@
                     @endif
                 </div>
             @endif
+        </div>
+
+        <div>
+            <x-input-label for="profile_photo" value="Foto Profil" />
+            @if ($user->profile_photo)
+                <img src="{{ asset('storage/' . $user->profile_photo) }}" alt="Foto profil {{ $user->name }}"
+                    class="mt-2 h-24 w-24 rounded-full object-cover">
+            @endif
+            <input id="profile_photo" name="profile_photo" type="file" accept="image/*"
+                class="mt-2 block w-full text-sm text-gray-700">
+            <p class="mt-1 text-xs text-gray-500">Minimal 200×200 piksel.</p>
+            <x-input-error class="mt-2" :messages="$errors->get('profile_photo')" />
         </div>
 
         <div class="flex items-center gap-4">

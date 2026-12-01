@@ -27,7 +27,7 @@ class PasswordConfirmationTest extends TestCase
             'password' => 'password',
         ]);
 
-        $response->assertRedirect();
+        $response->assertRedirect(route('post.projects.index', absolute: false));
         $response->assertSessionHasNoErrors();
     }
 

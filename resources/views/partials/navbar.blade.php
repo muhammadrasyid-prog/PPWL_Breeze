@@ -4,10 +4,15 @@
 		<div class="flex items-center gap-5 text-sm font-medium text-blue-100">
 			<a href="{{ route('home') }}" class="transition hover:text-white">Home</a>
 			<a href="{{ route('about') }}" class="transition hover:text-white">About</a>
+			<a href="{{ route('projects.public.index') }}" class="transition hover:text-white">Projects</a>
+			<a href="{{ route('experience') }}" class="transition hover:text-white">Experience</a>
 			<a href="{{ route('education') }}" class="transition hover:text-white">Education</a>
-			<a href="{{ route('post.projects.index') }}" class="transition hover:text-white">Projects</a>
-			<a href="{{ route('post.posts.index') }}" class="transition hover:text-white">Posts</a>
+			<a href="{{ route('contact') }}" class="transition hover:text-white">Contact</a>
 			@auth
+				@if (Auth::user()->role === 'admin')
+					<a href="{{ route('post.dashboard') }}" class="transition hover:text-white">Admin</a>
+				@endif
+
 				<div class="group relative">
 					<button type="button" class="text-blue-200 transition hover:text-white">
 						{{ Auth::user()->name }}

@@ -1,0 +1,48 @@
+name: ${COMPOSE_PROJECT_NAME:-portfolio}
+
+services:
+  app:
+    build: .
+    ports:
+      - "8012:80"
+    volumes:
+      - ./.env:/var/www/html/.env:ro
+      - storage-data:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  queue:
+    build: .
+    command: php artisan queue:work --sleep=3 --tries=3 --max-time=3600
+    user: www-data
+    volumes:
+      - ./.env:/var/www/html/.env:ro
+      - storage-data:/var/www/html/storage
+    depends_on:
+      app:
+        condition: service_started
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE:?Set DB_DATABASE in .env}
+      MARIADB_USER: ${DB_USERNAME:?Set DB_USERNAME in .env}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  storage-data:
