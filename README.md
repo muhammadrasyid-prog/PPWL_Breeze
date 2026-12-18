@@ -1,59 +1,98 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portfolio - UAS Praktikum Pemrograman Web Lanjut
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi portfolio berbasis Laravel 12 untuk menampilkan project yang pernah saya kerjakan.
 
-## About Laravel
+- Nama: Muhammad Rasyid | NIM: 25/566545/SV/27093
+- Domain: Portfolio (entitas utama: projects)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
+- Halaman publik: daftar project dengan search, filter kategori, sorting, dan pagination
+- Detail project dengan galeri gambar
+- Form kontak dengan rate limit (throttle:3,1) dan notifikasi lewat queue
+- Panel admin di `/post/*` (login, CRUD project, upload thumbnail dan galeri, pesan masuk, dashboard)
+- REST API untuk projects, categories, dan tags
+- Cache untuk data publik, queue worker, dan Feature Test
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Instalasi (lokal)
+```bash
+git clone [URL-REPO]
+cd [nama-folder]
+composer install
+npm install && npm run build
+cp .env.example .env
+php artisan key:generate
+# atur DB_* di .env, lalu:
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan serve
+php artisan queue:work   # terminal lain
+```
+Pastikan `QUEUE_CONNECTION=database` di `.env`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Akun Admin Contoh
+- Email: [email admin hasil seed/buatan]
+- Password: [password contoh]
 
-## Learning Laravel
+## Endpoint API
+| Method | Endpoint | Keterangan |
+| ------ | -------- | ---------- |
+| GET | /api/projects | Daftar project |
+| GET | /api/projects/{slug} | Detail project |
+| GET | /api/categories | Daftar kategori |
+| GET | /api/tags | Daftar tag |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Testing
+```bash
+php artisan test
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Deployment (Docker Compose)
+Aplikasi dikemas dengan Docker Compose dengan tiga service: `app` (Apache + PHP 8.3 + Laravel), `queue` (worker `php artisan queue:work`), dan `db` (MariaDB 11.4).
 
-## Laravel Sponsors
+Aplikasi sempat dideploy ke server praktikum. Saat pembuatan video UAS server tersebut tidak dapat diakses, sehingga demo Docker Compose dilakukan di laptop (`http://localhost:8014`).
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Menjalankan dengan Docker
+```bash
+git clone [URL-REPO]
+cd [nama-folder]
+cp .env.example .env
+# isi .env production: APP_ENV=production, APP_DEBUG=false,
+# DB_CONNECTION=mariadb, DB_HOST=db, DB_DATABASE, DB_USERNAME,
+# DB_PASSWORD, DB_ROOT_PASSWORD, QUEUE_CONNECTION=database
+docker compose up -d --build
+docker compose exec -u www-data app php artisan migrate --force
+docker compose exec -u www-data app php artisan db:seed --force
+docker compose exec -u www-data app php artisan optimize
+```
+Buka `http://localhost:8014`. Cek status service dengan `docker compose ps`.
 
-### Premium Partners
+### Deploy ulang
+`git pull`, `docker compose up -d --build`, `docker compose exec -u www-data app php artisan migrate --force`, lalu `... optimize`.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## ERD
+```mermaid
+erDiagram
+    CATEGORIES ||--o{ PROJECTS : memiliki
+    PROJECTS ||--o{ PROJECT_IMAGES : memiliki
+    PROJECTS }o--o{ TAGS : berlabel
+    CATEGORIES { bigint id PK
+        string name
+        string slug }
+    PROJECTS { bigint id PK
+        bigint category_id FK
+        string title
+        string slug
+        string thumbnail
+        text description
+        string status
+        date project_date }
+    TAGS { bigint id PK
+        string name }
+    CONTACTS { bigint id PK
+        string name
+        string email
+        text message }
+```
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Video UAS
+- Video: (menyusul)
