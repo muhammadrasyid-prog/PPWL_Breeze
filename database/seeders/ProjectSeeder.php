@@ -26,7 +26,7 @@ class ProjectSeeder extends Seeder
             'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop',
         ];
 
-        for ($i = 1; $i <= 15; $i++) {
+        for ($i = 1; $i <= 25; $i++) {
             $title = "Sample Project Ke-$i";
             Project::create([
                 'category_id' => $categoryIds[array_rand($categoryIds)],
