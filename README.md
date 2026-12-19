@@ -92,7 +92,132 @@ erDiagram
         string name
         string email
         text message }
+```## ERD
+
+```mermaid
+erDiagram
+    CATEGORIES |o--o{ PROJECTS : "mengelompokkan"
+    PROJECTS ||--o{ PROJECT_IMAGES : "memiliki galeri"
+    PROJECTS ||--o{ PROJECT_TECHNOLOGY : "pivot"
+    TECHNOLOGIES ||--o{ PROJECT_TECHNOLOGY : "pivot"
+    PROJECTS ||--o{ PROJECT_SKILL : "pivot"
+    SKILLS ||--o{ PROJECT_SKILL : "pivot"
+
+    CATEGORIES {
+        bigint id PK
+        varchar name UK
+        varchar slug UK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PROJECTS {
+        bigint id PK
+        bigint category_id FK
+        varchar title
+        varchar slug UK
+        varchar short_description
+        mediumtext description
+        enum status
+        date project_date
+        boolean is_featured
+        varchar image
+        varchar thumbnail
+        varchar project_url
+        varchar repository_url
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PROJECT_IMAGES {
+        bigint id PK
+        bigint project_id FK
+        varchar image
+        varchar caption
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    TECHNOLOGIES {
+        bigint id PK
+        varchar name UK
+        varchar slug UK
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PROJECT_TECHNOLOGY {
+        bigint project_id PK,FK
+        bigint technology_id PK,FK
+    }
+
+    SKILLS {
+        bigint id PK
+        varchar name UK
+        varchar level
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    PROJECT_SKILL {
+        bigint project_id PK,FK
+        bigint skill_id PK,FK
+    }
+
+    CONTACTS {
+        bigint id PK
+        varchar name
+        varchar email
+        varchar subject
+        text message
+        boolean is_read
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    EXPERIENCES {
+        bigint id PK
+        varchar period
+        varchar title
+        text description
+        int sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    EDUCATIONS {
+        bigint id PK
+        varchar period
+        varchar title
+        text description
+        int sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    POSTS {
+        bigint id PK
+        varchar title
+        text description
+        enum status
+        timestamp created_at
+        timestamp updated_at
+        timestamp deleted_at
+    }
+
+    USERS {
+        bigint id PK
+        varchar name
+        varchar email UK
+        timestamp email_verified_at
+        varchar password
+        varchar role
+        varchar profile_photo
+        varchar remember_token
+        timestamp created_at
+        timestamp updated_at
+    }
 ```
 
 ## Video UAS
-- Video: (menyusul)
+- Video: https://youtu.be/_zIibyOoDLo
